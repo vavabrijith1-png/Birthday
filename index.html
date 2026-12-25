@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Chandana</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0b1026;color:white;text-align:center;overflow:hidden}
+.page{display:none;height:100vh;width:100%;padding:20px;flex-direction:column;justify-content:center;align-items:center}
+.page.active{display:flex}
+h1{font-size:32px;margin:10px 0}
+p{font-size:16px;opacity:.9;line-height:1.5;max-width:320px}
+button{margin-top:20px;padding:13px 28px;border:none;border-radius:30px;background:#ff4d6d;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+.flowers{font-size:55px}
+.gift{font-size:90px}
+.photo-box{width:260px;height:340px;border-radius:20px;overflow:hidden;border:4px solid #ff4d6d}
+.photo-box img{width:100%;height:100%;object-fit:cover}
+.candles{display:flex;gap:12px;justify-content:center}
+.candle{font-size:35px;cursor:pointer}
+.candle.off{opacity:.2;filter:grayscale(1)}
+.cake{font-size:100px}
+#qBox{position:relative;width:100%;height:220px}
+#noBtn{background:#555;position:absolute;left:55%;top:60px;transition:.3s}
+</style>
+</head>
+<body>
+<div class="page active" id="p1">
+<div class="flowers">🌸🌷🌹🌸</div>
+<h1>Happy Birthday<br>Chandana 🎂</h1>
+<p>Every flower blooms a little brighter today, because it's your day.</p>
+<button onclick="next('p2')">A Little Surprise For You 💌</button>
+</div>
+<div class="page" id="p2">
+<div class="gift">🎁</div>
+<h1>For My Chandana</h1>
+<p>May this year be gentle with you, full of smiles, love and all your dreams coming true.</p>
+<button onclick="next('p3')">Your Birthday Gift 🎁</button>
+</div>
+<div class="page" id="p3">
+<div class="photo-box"><img src="chandana.jpg"></div>
+<h1>THE BIRTHDAY STAR ⭐</h1>
+<p>It's Your Day, Chandana!</p>
+<button onclick="next('p4')">Make A Wish ✨</button>
+</div>
+<div class="page" id="p4">
+<h1>Blow The Candles!</h1>
+<p>Candle mele tap madi, ella aarisbeku 🕯️</p>
+<div class="candles">
+<span class="candle" onclick="offCandle(this)">🕯️</span>
+<span class="candle" onclick="offCandle(this)">🕯️</span>
+<span class="candle" onclick="offCandle(this)">🕯️</span>
+<span class="candle" onclick="offCandle(this)">🕯️</span>
+<span class="candle" onclick="offCandle(this)">🕯️</span>
+</div>
+<div class="cake">🎂</div>
+<p id="cakeMsg"></p>
+<button id="qBtn" style="display:none" onclick="next('p5')">One More Question 💖</button>
+</div>
+<div class="page" id="p5">
+<h1>Chandana,<br>Will you stay with me always? 🥺❤️</h1>
+<div id="qBox">
+<button onclick="next('p6')">YES 💖</button>
+<button id="noBtn">NO 😜</button>
+</div>
+<p>NO button na touch madi nodu 😂</p>
+</div>
+<div class="page" id="p6">
+<h1>I LOVE YOU<br>Chandana!</h1>
+<p>🎉 Best Birthday Ever! You are my favourite part of every tomorrow. 🎉</p>
+</div>
+<script>
+function next(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+let off=0;
+function offCandle(el){if(!el.classList.contains('off')){el.classList.add('off');off++;}if(off===5){document.getElementById('cakeMsg').innerHTML="Happy Birthday! May your wish come true ✨";document.getElementById('qBtn').style.display='block';}}
+let noBtn=document.getElementById('noBtn');
+noBtn.addEventListener('touchstart',runAway);
+noBtn.addEventListener('mouseover',runAway);
+function runAway(){let x=Math.random()*180-90;let y=Math.random()*120-40;noBtn.style.transform=`translate(${x}px, ${y}px)`;noBtn.innerText="No sigalla 😜";}
+</script>
+</body>
+</html>
